@@ -83,7 +83,9 @@ _其实我觉得光看例子已经能够理解各配置项的作用了_
 
 目前支持的通讯方式有以下四种（即 OneBot 12 规定的所有），每种通讯方式的配置都有所差异：
 
-> 请注意，目前 HTTP 和 Websocket 通讯方式不可同时启用，在同时启用的情况下，LibOB 会自动禁用 HTTP。
+> 请注意，HTTP 和 Websocket 通信方式在以下情况可能会发生冲突的情况：
+- 使用 Swoole 驱动时同时开启了 HTTP 和 Websocket 通信方式，此情况下 HTTP 的监听端口将会跟随 Websocket 的端口设置。
+- Workerman 驱动并不支持同时开启 HTTP 和 Websocket 通信方式。
 
 - HTTP
 
