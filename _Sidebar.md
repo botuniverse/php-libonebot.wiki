@@ -14,3 +14,7 @@
 - [[安装|Install]]
 - [[配置|Config]]
 - [[上手|Start]]
+
+## 进阶指南
+
+- [[驱动配置|Driver Config]]
