@@ -23,14 +23,12 @@
 
 DriverInitEvent 为开发者使用的初始化使用协议相关的代码，例如实现 开黑啦、Discord 等 IM 平台的协议 SDK 对接等。但由于 libob 存在多进程运行的情况，所以 DriverInitEvent 可以自定义在不同进程中初始化。
 
-- **默认值**：4（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_FIRST_WORKER`）
+- **默认值**：`DriverInitPolicy::MULTI_PROCESS_INIT_IN_FIRST_WORKER`
 - 可选：
-  - 1（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_ALL_PROCESSES`）：在所有进程中都触发一次 `DriverInitEvent`（TODO：可能被废弃）
-  - 2（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_MASTER`）：只在 Master 进程中触发一次
-  - 3（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_MANAGER`）：只在 Manager 进程中触发一次（TODO：可能被废弃）
-  - 4（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_FIRST_WORKER`）：只在 `Worker #0` 中触发一次
-  - 5（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_ALL_WORKERS`）：在所有 Worker 进程中各触发一次（TODO：可能被废弃）
-  - 6（`DriverInitPolicy::MULTI_PROCESS_INIT_IN_USER_PROCESS`）：只在用户独立进程中触发一次（如果没有用户进程的事件，将创建用户进程）
+  - `DriverInitPolicy::MULTI_PROCESS_INIT_IN_MASTER`：只在 Master 进程中触发一次
+  - `DriverInitPolicy::MULTI_PROCESS_INIT_IN_MANAGER`：只在 Manager 进程中触发一次（TODO：可能被废弃）
+  - `DriverInitPolicy::MULTI_PROCESS_INIT_IN_FIRST_WORKER`：只在 `Worker #0` 中触发一次
+  - `DriverInitPolicy::MULTI_PROCESS_INIT_IN_USER_PROCESS`：只在用户独立进程中触发一次（如果没有用户进程的事件，将创建用户进程）
 
 ## 用户进程阻断
 
